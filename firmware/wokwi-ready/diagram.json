@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "author": "Oleg",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-ssd1306", "id": "oled1", "top": -180, "left": 200,
+      "attrs": { "i2cAddress": "0x3c" } },
+    { "type": "wokwi-ky-040", "id": "enc1", "top": 100, "left": 250,
+      "attrs": { "encodingType": "x4" } },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": 150, "left": -120,
+      "attrs": { "volume": "0.1" } },
+    { "type": "wokwi-led", "id": "led1", "top": -100, "left": -100,
+      "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": -40, "left": -100,
+      "attrs": { "value": "330" } }
+  ],
+  "connections": [
+    [ "esp:21",   "oled1:DATA", "green",  [ "v0" ] ],
+    [ "esp:22",   "oled1:CLK",  "yellow", [ "v0" ] ],
+    [ "esp:3V3",  "oled1:VIN",  "red",    [ "v0" ] ],
+    [ "esp:GND.1","oled1:GND",  "black",  [ "v0" ] ],
+
+    [ "esp:32",   "enc1:CLK",  "green",  [ "v0" ] ],
+    [ "esp:33",   "enc1:DT",   "blue",   [ "v0" ] ],
+    [ "esp:25",   "enc1:SW",   "orange", [ "v0" ] ],
+    [ "esp:3V3",  "enc1:VCC",  "red",    [ "v0" ] ],
+    [ "esp:GND.2","enc1:GND",  "black",  [ "v0" ] ],
+
+    [ "esp:27", "bz1:1",     "purple", [ "v0" ] ],
+    [ "bz1:2",  "esp:GND.3", "black",  [ "v0" ] ],
+
+    [ "esp:2",  "r1:1",      "yellow", [ "v0" ] ],
+    [ "r1:2",   "led1:A",    "yellow", [ "v0" ] ],
+    [ "led1:C", "esp:GND.1", "black",  [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

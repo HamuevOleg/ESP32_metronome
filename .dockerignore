@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+**/.env
+**/.env.local
+**/build
+firmware/wokwi-ready/build
+.git
+.gitignore
+*.log
+.vite

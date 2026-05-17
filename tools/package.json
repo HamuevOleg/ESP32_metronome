@@ -1,0 +1,15 @@
+{
+  "name": "metronome-tools",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Fake ESP32 publisher + WS probe for smoke-testing the bridge.",
+  "scripts": {
+    "fake-esp32": "node fake-esp32.mjs",
+    "probe-ws": "node probe-ws.mjs"
+  },
+  "dependencies": {
+    "mqtt": "^5.10.1",
+    "socket.io-client": "^4.7.5"
+  }
+}

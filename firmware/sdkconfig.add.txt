@@ -1,0 +1,14 @@
+# Append these to your sdkconfig.defaults (or set via idf.py menuconfig).
+# Defaults shipped with ESP-IDF already cover most of this, but make sure:
+
+# WiFi: enabled by default in most templates. Confirm:
+CONFIG_ESP_WIFI_ENABLED=y
+
+# MQTT client v3.1.1 + TLS support (TLS not used by Wokwi public broker, harmless)
+CONFIG_MQTT_PROTOCOL_311=y
+CONFIG_MQTT_TRANSPORT_SSL=y
+CONFIG_MQTT_TRANSPORT_WEBSOCKET=y
+
+# Bigger task stacks help WiFi+MQTT coexist with the beat timers
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+CONFIG_MQTT_TASK_STACK_SIZE=8192

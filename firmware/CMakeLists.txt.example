@@ -1,0 +1,19 @@
+## This is what your main/CMakeLists.txt should look like
+## after dropping net.c / net.h into the main/ folder.
+
+idf_component_register(
+    SRCS
+        "main.c"
+        "net.c"
+    INCLUDE_DIRS
+        "."
+    REQUIRES
+        driver
+        esp_timer
+        esp_wifi
+        esp_event
+        esp_netif
+        nvs_flash
+        mqtt
+        json        # cJSON, bundled with ESP-IDF
+)
